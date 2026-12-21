@@ -38,6 +38,7 @@ lsp/jsonls.lua
 lua/core/options.lua
 README.md
 CHEATSHEET.md
+ZED.md
 ```
 
 Persistent undo and automatic reloading of detected external file changes are enabled. Modified buffers are not silently reloaded.
@@ -149,6 +150,10 @@ Move the cursor to dismiss an unfocused hover popup. In a focused hover window, 
 ## Keybindings
 
 There are no custom keybindings: every key works as documented in the Neovim manual. See [CHEATSHEET.md](CHEATSHEET.md) for a full reference, `:help quickref` for the built-in summary and `:help index` for every key in every mode.
+
+## Zed
+
+See [ZED.md](ZED.md) for matching Zed editor settings.
 
 ## Maintenance
 
