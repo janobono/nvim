@@ -18,6 +18,7 @@ Originally based on [Full Neovim Setup from Scratch in 2025](https://www.youtube
 - Ripgrep
 - A compatible clipboard provider for system clipboard integration
 - Go and `gopls` for Go language support (optional for other languages)
+- Node.js and npm for JavaScript, TypeScript, HTML, CSS and JSON language support (optional)
 
 ## Installation
 
@@ -30,6 +31,10 @@ git clone https://github.com/janobono/nvim.git ~/.config/nvim
 ```text
 init.lua
 lsp/gopls.lua
+lsp/ts_ls.lua
+lsp/html.lua
+lsp/cssls.lua
+lsp/jsonls.lua
 lua/core/options.lua
 lua/core/keymaps.lua
 README.md
@@ -65,9 +70,64 @@ return {
 }
 ```
 
-It is enabled in `init.lua` with `vim.lsp.enable("gopls")`.
+It is enabled in `init.lua` together with the other language servers (see below).
 
 Open a Go source file inside a project and run `:checkhealth vim.lsp` to verify that `gopls` is attached. Use `:Inspect` to inspect highlighting groups, including semantic tokens.
+
+## Web language support
+
+JavaScript, TypeScript, JSX, TSX, HTML, CSS, SCSS, Less, JSON and JSONC use the native Neovim LSP client with external language server executables. No Neovim plugins are required.
+
+Install the servers using the existing npm global prefix (`~/.local/opt/node` on this workstation). Ensure its `bin` directory is on `PATH`.
+
+```sh
+npm config get prefix
+npm install -g typescript typescript-language-server vscode-langservers-extracted
+command -v typescript-language-server
+command -v vscode-html-language-server
+command -v vscode-css-language-server
+command -v vscode-json-language-server
+```
+
+| Configuration | Executable | Languages |
+| --- | --- | --- |
+| `lsp/ts_ls.lua` | `typescript-language-server` | JavaScript, TypeScript, JSX, TSX |
+| `lsp/html.lua` | `vscode-html-language-server` | HTML |
+| `lsp/cssls.lua` | `vscode-css-language-server` | CSS, SCSS, Less |
+| `lsp/jsonls.lua` | `vscode-json-language-server` | JSON, JSONC |
+
+All four servers use `--stdio`. The TypeScript server uses `tsconfig.json`, `jsconfig.json`, `package.json` and `.git` as root markers; the other web servers use `package.json` and `.git`. HTML and JSON formatting capabilities are enabled, and CSS validation is enabled. Automatic formatting on save is not configured.
+
+## Enabling language servers
+
+The complete `init.lua`:
+
+```lua
+require("core.options")
+require("core.keymaps")
+
+vim.lsp.enable({
+    "gopls",
+    "ts_ls",
+    "html",
+    "cssls",
+    "jsonls",
+})
+```
+
+Servers attach to matching filetypes. Install the external executables for the languages you use.
+
+### Verification
+
+Open a relevant source file inside a project and run:
+
+```vim
+:checkhealth vim.lsp
+```
+
+Check that the expected server appears under active clients and that the project root is correct. Use `:set filetype?` to troubleshoot filetype detection and `:Inspect` to inspect highlighting. Semantic highlighting depends on server capabilities; basic syntax highlighting is built into Neovim.
+
+Go support has been verified; web language servers should be tested individually after installation.
 
 ### Native LSP keybindings
 
