@@ -17,6 +17,7 @@ Originally based on [Full Neovim Setup from Scratch in 2025](https://www.youtube
 - Git
 - Ripgrep
 - A compatible clipboard provider for system clipboard integration
+- Go and `gopls` for Go language support (optional for other languages)
 
 ## Installation
 
@@ -28,12 +29,64 @@ git clone https://github.com/janobono/nvim.git ~/.config/nvim
 
 ```text
 init.lua
+lsp/gopls.lua
 lua/core/options.lua
 lua/core/keymaps.lua
 README.md
+CHEATSHEET.md
 ```
 
 Persistent undo and automatic reloading of detected external file changes are enabled. Modified buffers are not silently reloaded.
+
+## Go language support
+
+Go support uses the native Neovim LSP client and `gopls`, without external Neovim plugins. OpenCode remains independent.
+
+Install the language server into the local executable directory (ensure `~/.local/bin` is on `PATH`):
+
+```sh
+GOBIN="$HOME/.local/bin" go install golang.org/x/tools/gopls@latest
+command -v gopls
+gopls version
+```
+
+The server configuration is in `lsp/gopls.lua`:
+
+```lua
+return {
+    cmd = { "gopls" },
+    filetypes = { "go", "gomod", "gowork" },
+    root_markers = { "go.work", "go.mod", ".git" },
+    settings = {
+        gopls = {
+            semanticTokens = true,
+        },
+    },
+}
+```
+
+It is enabled in `init.lua` with `vim.lsp.enable("gopls")`.
+
+Open a Go source file inside a project and run `:checkhealth vim.lsp` to verify that `gopls` is attached. Use `:Inspect` to inspect highlighting groups, including semantic tokens.
+
+### Native LSP keybindings
+
+These mappings are provided by Neovim, not by custom plugins. Availability depends on the attached server's capabilities.
+
+| Keys | Action |
+| --- | --- |
+| `K` | Show hover documentation |
+| `K` again | Focus the hover window |
+| `Ctrl+]` | Jump to definition via LSP tag support |
+| `Ctrl+o` / `Ctrl+i` | Older / newer jump |
+| `grr` | Find references |
+| `gri` | Find implementations |
+| `grt` | Go to type definition |
+| `grn` | Rename symbol |
+| `gra` | Code actions |
+| `gO` | Document symbols |
+
+Move the cursor to dismiss an unfocused hover popup. In a focused hover window, use `j` / `k` to scroll and `Ctrl+w c` to close it. Custom diagnostic mappings are listed below.
 
 ## Custom keybindings
 
@@ -113,7 +166,7 @@ Leader and local leader: `Space`. All mappings are in normal mode unless otherwi
 
 ## Native Neovim cheat sheet
 
-A practical reference, not an exhaustive list of native commands. See `:help` for the complete documentation.
+A quick reference for everyday use. See [CHEATSHEET.md](CHEATSHEET.md) for a more comprehensive reference and `:help` for the complete documentation.
 
 ### Modes
 
