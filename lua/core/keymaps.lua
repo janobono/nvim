@@ -33,8 +33,6 @@ map("n", "<Left>", "<cmd>vertical resize -2<CR>", { desc = "Decrease window widt
 map("n", "<Right>", "<cmd>vertical resize +2<CR>", { desc = "Increase window width" })
 
 -- Buffers
-map("n", "<Tab>", "<cmd>bnext<CR>", { desc = "Next buffer" })
-map("n", "<S-Tab>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 map("n", "<leader>x", "<cmd>bdelete<CR>", { desc = "Close buffer" })
 map("n", "<leader>b", "<cmd>enew<CR>", { desc = "New buffer" })
 
@@ -42,7 +40,7 @@ map("n", "<leader>b", "<cmd>enew<CR>", { desc = "New buffer" })
 map("n", "<leader>v", "<C-w>v", { desc = "Split vertically" })
 map("n", "<leader>h", "<C-w>s", { desc = "Split horizontally" })
 map("n", "<leader>se", "<C-w>=", { desc = "Equalize windows" })
-map("n", "<leader>xs", "<cmd>close<CR>", { desc = "Close window" })
+map("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close window" })
 
 -- Window navigation
 map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
@@ -60,12 +58,18 @@ map("n", "<leader>tp", "<cmd>tabprevious<CR>", { desc = "Previous tab" })
 map("n", "<leader>lw", "<cmd>setlocal wrap!<CR>", { desc = "Toggle line wrapping" })
 
 -- Diagnostics
+local function show_diagnostic(diagnostic, bufnr)
+    if diagnostic then
+        vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+    end
+end
+
 map("n", "[d", function()
-    vim.diagnostic.jump({ count = -1, float = true })
+    vim.diagnostic.jump({ count = -1, on_jump = show_diagnostic })
 end, { desc = "Previous diagnostic" })
 
 map("n", "]d", function()
-    vim.diagnostic.jump({ count = 1, float = true })
+    vim.diagnostic.jump({ count = 1, on_jump = show_diagnostic })
 end, { desc = "Next diagnostic" })
 
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show diagnostic" })

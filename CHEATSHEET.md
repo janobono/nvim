@@ -53,8 +53,8 @@ A buffer is a loaded file or other text. A window is a view of a buffer. A tab p
 | Native command / key | Action | Custom shortcut |
 |---|---|---|
 | `:ls` | List buffers | |
-| `:bnext` | Next buffer | `Tab` |
-| `:bprevious` | Previous buffer | `Shift+Tab` |
+| `:bnext` or `]b` | Next buffer | |
+| `:bprevious` or `[b` | Previous buffer | |
 | `:b 2` | Select buffer number 2 | |
 | `:b partial-name` | Select matching buffer | |
 | `Ctrl+^` or `Ctrl+6` | Alternate buffer | |
@@ -76,7 +76,7 @@ A buffer is a loaded file or other text. A window is a view of a buffer. A tab p
 | `Ctrl+w +` / `-` | Change height | `Down` / `Up` |
 | `Ctrl+w >` / `<` | Change width | `Right` / `Left` |
 | `Ctrl+w H/J/K/L` | Move window to edge | |
-| `:close` | Close current window | `Space x s` |
+| `:close` | Close current window | `Space s x` |
 | `:only` | Close other windows | |
 
 ### Tabs
@@ -134,7 +134,7 @@ A buffer is a loaded file or other text. A window is a view of a buffer. A tab p
 | `:changes` | List changes |
 | `gi` | Resume insertion at last Insert-mode position |
 
-Note: Some terminals encode Ctrl+i and Tab identically. If the custom Tab mapping intercepts jump-forward, use `:jumps` to inspect history and revisit the mapping if needed.
+Note: Some terminals encode Ctrl+i and Tab identically, so mapping Tab in Normal mode can break jump-forward. This configuration leaves Tab unmapped.
 
 ## 6. Search and replace
 
@@ -336,7 +336,7 @@ LSP navigation requires a configured, attached language server; installing Neovi
 | `:set option?` | Show option value |
 | `:verbose set option?` | Show value and where last set |
 | `:nmap` / `:xmap` | List Normal / Visual mappings |
-| `:verbose nmap <Tab>` | Inspect mapping and its source |
+| `:verbose nmap <C-s>` | Inspect mapping and its source |
 | `:lua print(vim.fn.stdpath("config"))` | Show configuration directory |
 | `nvim --clean` (shell) | Start without user configuration |
 | `nvim --headless '+qa'` (shell) | Smoke-test startup |
@@ -345,7 +345,7 @@ LSP navigation requires a configured, attached language server; installing Neovi
 
 1. Open a project with `nvim .`, choose a file and read it.
 2. Open another file with `:Explore` or `:e path`.
-3. Switch buffers with Tab, Shift+Tab and Ctrl+^; inspect `:ls`.
+3. Switch buffers with `]b`, `[b` and Ctrl+^; inspect `:ls`.
 4. Split with Space v and navigate with Ctrl+h/l.
 5. Search with `/`, move with `n/N`, and practice `Ctrl+o`.
 6. Make a small edit with `ciw`, save with Ctrl+s and undo with `u`.

@@ -82,8 +82,8 @@ Install the servers using the existing npm global prefix (`~/.local/opt/node` on
 
 ```sh
 npm config get prefix
-npm install -g typescript typescript-language-server vscode-langservers-extracted
-command -v typescript-language-server
+npm install -g typescript@latest vscode-langservers-extracted
+tsc --version
 command -v vscode-html-language-server
 command -v vscode-css-language-server
 command -v vscode-json-language-server
@@ -91,12 +91,12 @@ command -v vscode-json-language-server
 
 | Configuration | Executable | Languages |
 | --- | --- | --- |
-| `lsp/ts_ls.lua` | `typescript-language-server` | JavaScript, TypeScript, JSX, TSX |
+| `lsp/ts_ls.lua` | `tsc --lsp` (TypeScript 7 or newer) | JavaScript, TypeScript, JSX, TSX |
 | `lsp/html.lua` | `vscode-html-language-server` | HTML |
 | `lsp/cssls.lua` | `vscode-css-language-server` | CSS, SCSS, Less |
 | `lsp/jsonls.lua` | `vscode-json-language-server` | JSON, JSONC |
 
-All four servers use `--stdio`. The TypeScript server uses `tsconfig.json`, `jsconfig.json`, `package.json` and `.git` as root markers; the other web servers use `package.json` and `.git`. HTML and JSON formatting capabilities are enabled, and CSS validation is enabled. Automatic formatting on save is not configured.
+All four servers use `--stdio`. The TypeScript server is built into TypeScript 7; `typescript-language-server` is not needed. The global `tsc` is used even in projects that pin an older TypeScript version. The TypeScript server uses `tsconfig.json`, `jsconfig.json`, `package.json` and `.git` as root markers; the other web servers use `package.json` and `.git`. HTML and JSON formatting capabilities are enabled, and CSS validation is enabled. Automatic formatting on save is not configured.
 
 ## Enabling language servers
 
@@ -181,10 +181,10 @@ Leader and local leader: `Space`. All mappings are in normal mode unless otherwi
 
 ### Buffers
 
+Use the native `]b` / `[b` for the next / previous buffer. `Tab` is left unmapped because some terminals cannot distinguish it from `Ctrl+i` (newer jump).
+
 | Keys | Action |
 | --- | --- |
-| `Tab` | Next buffer |
-| `Shift+Tab` | Previous buffer |
 | `Space x` | Close buffer (protect unsaved changes) |
 | `Space b` | New empty buffer |
 
@@ -195,7 +195,7 @@ Leader and local leader: `Space`. All mappings are in normal mode unless otherwi
 | `Space v` | Vertical split |
 | `Space h` | Horizontal split |
 | `Space s e` | Equalize window sizes |
-| `Space x s` | Close window |
+| `Space s x` | Close window |
 | `Ctrl+h` | Focus left window |
 | `Ctrl+j` | Focus lower window |
 | `Ctrl+k` | Focus upper window |
