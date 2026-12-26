@@ -18,6 +18,7 @@ Originally based on [Full Neovim Setup from Scratch in 2025](https://www.youtube
 - Ripgrep
 - A compatible clipboard provider for system clipboard integration
 - Go and `gopls` for Go language support (optional for other languages)
+- Rust (via rustup) and `rust-analyzer` for Rust language support (optional)
 - Node.js and npm for JavaScript, TypeScript, HTML, CSS and JSON language support (optional)
 
 ## Installation
@@ -31,6 +32,7 @@ git clone https://github.com/janobono/nvim.git ~/.config/nvim
 ```text
 init.lua
 lsp/gopls.lua
+lsp/rust_analyzer.lua
 lsp/ts_ls.lua
 lsp/html.lua
 lsp/cssls.lua
@@ -74,6 +76,23 @@ It is enabled in `init.lua` together with the other language servers (see below)
 
 Open a Go source file inside a project and run `:checkhealth vim.lsp` to verify that `gopls` is attached. Use `:Inspect` to inspect highlighting groups, including semantic tokens.
 
+## Rust language support
+
+Rust support uses the native Neovim LSP client and `rust-analyzer`, without external Neovim plugins.
+
+Install the language server and the standard library sources with rustup (ensure `~/.cargo/bin` is on `PATH`):
+
+```sh
+rustup component add rust-analyzer rust-src
+rust-analyzer --version
+```
+
+rustup puts a `rust-analyzer` proxy on `PATH` even when the component is missing, so check that `--version` succeeds rather than relying on `command -v`.
+
+The server configuration is in `lsp/rust_analyzer.lua`. The project root is found from `Cargo.lock`, then `Cargo.toml`, then `.git`; `Cargo.lock` comes first so that crates in a workspace share one server. Jumping into a dependency or the standard library reuses the running server instead of starting another one for that source tree. Opening such a file directly, with no Rust project open, starts no server.
+
+Diagnostics from `cargo check` are refreshed on save. The first load of a project can take a while as dependencies are indexed.
+
 ## Web language support
 
 JavaScript, TypeScript, JSX, TSX, HTML, CSS, SCSS, Less, JSON and JSONC use the native Neovim LSP client with external language server executables. No Neovim plugins are required.
@@ -107,6 +126,7 @@ require("core.options")
 
 vim.lsp.enable({
     "gopls",
+    "rust_analyzer",
     "ts_ls",
     "html",
     "cssls",
